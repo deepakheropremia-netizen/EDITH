@@ -1,0 +1,19 @@
+{
+  "name": "edith",
+  "version": "2.0.0",
+  "description": "Edith: a private, project-aware coding, review and security assistant powered by Claude (runs locally or on Vercel)",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test-tools.js && node test-knowledge.js && node test-stream.js && node test-cloud.js && node test-proposals.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest",
+    "diff": "^9.0.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

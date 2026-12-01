@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edith · Log in</title>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --line:#272c38; --text:#e6e9ef; --muted:#8b93a7; --accent:#f59e0b; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#f6f7f9; --panel:#fff; --line:#e1e4ea; --text:#1a1d24; --muted:#6b7385; --accent:#c2710c; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; padding:16px; background:var(--bg); color:var(--text);
+    font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif; }
+  form { width:100%; max-width:340px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:24px; }
+  h1 { margin:0 0 4px; font-size:20px; color:var(--accent); }
+  p { margin:0 0 16px; color:var(--muted); font-size:13px; }
+  input { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--text); font:inherit; }
+  button { width:100%; margin-top:12px; padding:10px; border-radius:10px; border:0; background:var(--accent); color:#111; font:inherit; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.5; }
+  #err { min-height:20px; margin-top:10px; font-size:13px; color:#f87171; }
+</style>
+</head>
+<body>
+<form id="f">
+  <h1>Edith</h1>
+  <p>Private assistant. Enter your password.</p>
+  <input id="pw" type="password" autocomplete="current-password" placeholder="Password" autofocus required>
+  <button id="go" type="submit">Log in</button>
+  <div id="err" role="alert"></div>
+</form>
+<script>
+const f = document.getElementById('f'), err = document.getElementById('err'), go = document.getElementById('go');
+f.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  go.disabled = true; err.textContent = '';
+  try {
+    const r = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: document.getElementById('pw').value }) });
+    if (r.ok) { location.href = '/'; return; }
+    const j = await r.json().catch(() => ({}));
+    err.textContent = j.error || 'Could not log in.';
+  } catch { err.textContent = 'Could not reach the server.'; }
+  go.disabled = false;
+});
+</script>
+</body>
+</html>
