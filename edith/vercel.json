@@ -3,7 +3,7 @@
   "functions": {
     "api/index.js": {
       "maxDuration": 60,
-      "includeFiles": "{system-prompt.md,skills/**}"
+      "includeFiles": "{system-prompt.md,skills/**,public/**}"
     }
   }
 }
